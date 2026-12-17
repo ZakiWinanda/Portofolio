@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "@fontsource/syne/600.css";
+@import "@fontsource/syne/700.css";
+@import "@fontsource/syne/800.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --bg-dark: #000000;
+  --bg-elevated: #0a0a0a;
+  --bg-paper: #f3f1ec;
+  --ink-dark: #000000;
+  --ink-light: #f3f1ec;
+  --ink-muted: #93938b;
+  --accent: #eb4a2d;
+  --accent-ink: #f3f1ec;
+  --border-dark: rgba(243, 241, 236, 0.12);
+  --border-light: rgba(0, 0, 0, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Kept subtle zero-tint overlay so pure #000000 stays true black */
+.grain-overlay {
+  display: none;
+}
+
+/* Single kinetic marquee animation */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-runner {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .marquee-runner {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-runner {
+    animation: none;
+  }
+}
